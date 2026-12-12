@@ -18,7 +18,7 @@
                     "exists": true,
                     "pattern": "^\\S+\\.(csv|parquet|pq)$",
                     "description": "Path to the well table of the screen (CSV or Parquet).",
-                    "help_text": "Needs the columns sample, drug, concentration and intensity, and may have experiment, replicate and position. See docs/usage.md.",
+                    "help_text": "Needs the columns sample, drug, concentration and intensity, and may have screen, culture, plate, date, replicate, position, assay, duration_h and seeding_density. See docs/usage.md.",
                     "fa_icon": "fas fa-file-csv"
                 },
                 "normalize": {
@@ -30,7 +30,7 @@
                 "metadata": {
                     "type": "string",
                     "pattern": "^[^,\\s]+(,[^,\\s]+)*$",
-                    "description": "Comma-separated well-table columns to keep per dose series in uns[\"replicate_fits\"], e.g. `plate_date,BARCODE`. Every other non-standard column makes drevalpy fail.",
+                    "description": "Comma-separated well-table columns to keep per dose series in uns[\"replicate_fits\"], e.g. `barcode,operator`. Every other non-standard column makes drevalpy fail.",
                     "fa_icon": "fas fa-tags"
                 },
                 "outdir": {
@@ -53,11 +53,11 @@
                     "help_text": "Shows how well the replicates of a pair agree. The pooled fit is unchanged.",
                     "fa_icon": "fas fa-clone"
                 },
-                "min_doses": {
+                "min_concentrations": {
                     "type": "integer",
                     "default": 4,
                     "minimum": 1,
-                    "description": "Minimum number of distinct doses for a series to be fitted.",
+                    "description": "Minimum number of distinct concentrations for a series to be fitted.",
                     "fa_icon": "fas fa-filter"
                 },
                 "fit_speed": {

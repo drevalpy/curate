@@ -21,7 +21,7 @@ process DREVALPY_CURATEFITCHUNK {
     script:
     """
     mkdir -p fitted
-    drevalpy curate fit-chunk ${chunk} fitted/${chunk.name}
+    drevalpy curation fit-chunk ${chunk} --output fitted/${chunk.name}
     """
 
     stub:

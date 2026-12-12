@@ -4,7 +4,7 @@
 
 ## Introduction
 
-drevalpy/curate fits the dose-response curves of a drug screen with [drevalpy](https://drevalpy.readthedocs.io) and [CurveCurator](https://github.com/kusterlab/curve_curator). The screen is split into chunks of at most `--max_chunk_size` curves, each chunk is fitted as a single-core task, and the fitted chunks are collected into one AnnData file (see the [output documentation](output.md)). The result is identical to `drevalpy curate run` on the same well table.
+drevalpy/curate fits the dose-response curves of a drug screen with [drevalpy](https://drevalpy.readthedocs.io) and [CurveCurator](https://github.com/kusterlab/curve_curator). The screen is split into chunks of at most `--max_chunk_size` curves, each chunk is fitted as a single-core task, and the fitted chunks are collected into one AnnData file (see the [output documentation](output.md)). The result is identical to `drevalpy curation curate` on the same well table.
 
 ## Input
 
@@ -24,28 +24,34 @@ The pipeline fits one screen per run, given as its well table:
 
 The well table has one row per well:
 
-| Column          | Description                                                                                                             |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `sample`        | Required. Name of the cell line or other sample.                                                                        |
-| `drug`          | Required. Name or identifier of the drug.                                                                               |
-| `concentration` | Required. Drug concentration in µM.                                                                                     |
-| `intensity`     | Required. Viability relative to the untreated control (1 = no effect).                                                  |
-| `experiment`    | Optional. Biological replicate (e.g. the day or batch of the screen) the well belongs to.                               |
-| `replicate`     | Optional. Technical replicate (e.g. the plate) within the experiment; together they identify the dose series of a well. |
-| `position`      | Optional. Position of the well on its plate.                                                                            |
+| Column            | Description                                                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `sample`          | Required. Name of the cell line or other sample.                                                                      |
+| `drug`            | Required. Name or identifier of the drug.                                                                             |
+| `concentration`   | Required. Drug concentration in µM.                                                                                   |
+| `intensity`       | Required. Viability relative to the untreated control (1 = no effect).                                                |
+| `screen`          | Optional. The screening run or project.                                                                               |
+| `culture`         | Optional. One independent seeding of the sample; cultures of a pair are biological replicates.                        |
+| `plate`           | Optional. The assay plate.                                                                                            |
+| `date`            | Optional. ISO day (`YYYY-MM-DD`) of the culture's seeding or treatment.                                               |
+| `replicate`       | Optional. Label of the dose series (e.g. the plate) within a culture; series of one culture are technical replicates. |
+| `position`        | Optional. Position of the well on its plate.                                                                          |
+| `assay`           | Optional. Readout: `CellTiter-Glo`, `Syto60`, `resazurin`, `MTS` or `PRISM`.                                          |
+| `duration_h`      | Optional. Drug exposure in hours.                                                                                     |
+| `seeding_density` | Optional. Cells seeded per well.                                                                                      |
 
-Any other column has to be listed in `--metadata`. For example:
+Each optional column holds one value per dose series. Any other column has to be listed in `--metadata`, and a metadata column must not be named like one of the columns above. For example:
 
 ```csv title="wells.csv"
-sample,drug,concentration,intensity,experiment,replicate,plate_date
-CL_A,DrugX,0.001,0.9999,day1,P1,2020-01-01
-CL_A,DrugX,0.01,1.0034,day1,P1,2020-01-01
-CL_A,DrugX,0.1,0.9206,day1,P1,2020-01-01
+sample,drug,concentration,intensity,culture,replicate,date,barcode
+CL_A,DrugX,0.001,0.9999,day1,P1,2020-01-01,BC1
+CL_A,DrugX,0.01,1.0034,day1,P1,2020-01-01,BC1
+CL_A,DrugX,0.1,0.9206,day1,P1,2020-01-01,BC1
 ```
 
 ## Pipeline parameters
 
-Besides `--input`, `--normalize`, `--metadata` and `--outdir`, the parameters `--replicate_fits`, `--min_doses`, `--fit_speed` and `--max_chunk_size` control how the curves are fitted. They are documented in the [parameter schema](../nextflow_schema.json); run `nextflow run drevalpy/curate --help` to list them. Use `--fit_speed exhaustive` (the default) for published results.
+Besides `--input`, `--normalize`, `--metadata` and `--outdir`, the parameters `--replicate_fits`, `--min_concentrations`, `--fit_speed` and `--max_chunk_size` control how the curves are fitted. They are documented in the [parameter schema](../nextflow_schema.json); run `nextflow run drevalpy/curate --help` to list them. Use `--fit_speed exhaustive` (the default) for published results.
 
 ## Running the pipeline
 

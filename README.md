@@ -13,11 +13,11 @@
 
 **drevalpy/curate** fits the dose-response curves of drug screens with [drevalpy](https://drevalpy.readthedocs.io) and [CurveCurator](https://github.com/kusterlab/curve_curator). It takes the well-level table of one screen (sample, drug, concentration and viability) and writes an [AnnData](https://anndata.readthedocs.io) file of samples × drugs holding pEC50, EC50, IC50, AUC and the fit statistics of every curve.
 
-The screen is split into chunks of curves that are fitted as independent single-core tasks, so a screen with hundreds of thousands of curves spreads across any Nextflow executor (local, SLURM, AWS Batch, ...). A rerun with `-resume` only refits the chunks whose curves changed. The result is identical to `drevalpy curate run` on the same table.
+The screen is split into chunks of curves that are fitted as independent single-core tasks, so a screen with hundreds of thousands of curves spreads across any Nextflow executor (local, SLURM, AWS Batch, ...). A rerun with `-resume` only refits the chunks whose curves changed. The result is identical to `drevalpy curation curate` on the same table.
 
-1. Plan the screen: validate the wells, optionally normalize them, and split the curves into chunks (`drevalpy curate plan`)
-2. Fit every chunk as its own task (`drevalpy curate fit-chunk`)
-3. Collect the fitted chunks into the curve AnnData of the screen (`drevalpy curate collect`)
+1. Plan the screen: validate the wells, optionally normalize them, and split the curves into chunks (`drevalpy curation plan`)
+2. Fit every chunk as its own task (`drevalpy curation fit-chunk`)
+3. Collect the fitted chunks into the curve AnnData of the screen (`drevalpy curation collect`)
 
 With `--replicate_fits`, every dose series (each biological and technical replicate) is also fitted on its own, into a table of replicate fits next to the pooled fits.
 
@@ -26,7 +26,7 @@ With `--replicate_fits`, every dose series (each biological and technical replic
 > [!NOTE]
 > If you are new to Nextflow and nf-core, please refer to [this page](https://nf-co.re/docs/get_started/environment_setup/overview) on how to set-up Nextflow. Make sure to [test your setup](https://nf-co.re/docs/get_started/run-your-first-pipeline) with `-profile test` before running the workflow on actual data.
 
-The input is a CSV or Parquet table with one row per well and the columns `sample`, `drug`, `concentration` (µM) and `intensity` (viability relative to the untreated control), and optionally `experiment`, `replicate` and `position`. See the [usage documentation](docs/usage.md) for all columns.
+The input is a CSV or Parquet table with one row per well and the columns `sample`, `drug`, `concentration` (µM) and `intensity` (viability relative to the untreated control), and optionally `screen`, `culture`, `plate`, `date`, `replicate`, `position`, `assay`, `duration_h` and `seeding_density`. See the [usage documentation](docs/usage.md) for all columns.
 
 Now, you can run the pipeline using:
 
