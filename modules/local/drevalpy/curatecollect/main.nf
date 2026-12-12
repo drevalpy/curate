@@ -19,7 +19,7 @@ process DREVALPY_CURATECOLLECT {
     prefix = task.ext.prefix ?: "curves"
     """
     mkdir -p fitted
-    drevalpy curate collect ${plan} fitted ${prefix}.h5ad
+    drevalpy curation collect ${plan} fitted --output ${prefix}.h5ad
     """
 
     stub:

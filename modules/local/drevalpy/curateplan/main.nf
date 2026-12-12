@@ -19,9 +19,9 @@ process DREVALPY_CURATEPLAN {
     script:
     def args = task.ext.args ?: ''
     """
-    drevalpy curate plan \\
+    drevalpy curation plan \\
         ${wells} \\
-        plan \\
+        --output plan \\
         ${args}
     """
 

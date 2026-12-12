@@ -3,6 +3,20 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v0.2.0dev - [unreleased]
+
+### `Changed`
+
+- Ported to the v2 curation CLI of drevalpy ([daisybio/drevalpy#596](https://github.com/daisybio/drevalpy/pull/596)): the modules run `drevalpy curation plan|fit-chunk|collect` with output paths as `--output`. The container installs drevalpy at `b9aefaf2`.
+- **Breaking:** parameter `--min_doses` is now `--min_concentrations`.
+- **Breaking:** the well table has no `experiment` column any more. The optional columns `screen`, `culture`, `plate` and `date` place a series in the replicate hierarchy, and `assay`, `duration_h` and `seeding_density` describe it. A `--metadata` column may not be named like any of them.
+- The plan directory handed to `DREVALPY_CURATECOLLECT` now always contains `series.parquet`.
+
+### `Added`
+
+- New curve layers `min_concentration`, `ic50_range`, `cov_pec50_slope` and `n_series` in `curves.h5ad`.
+- `uns["replicate_fits"]` has the columns `culture` and `in_pooled_fit`.
+
 ## v0.1.1 - [2026-11-02]
 
 ### `Changed`
