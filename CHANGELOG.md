@@ -3,6 +3,16 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v0.3.0 - [2026-12-13]
+
+### `Changed`
+
+- The container installs drevalpy at `3fd65b9a`, the merge of [daisybio/drevalpy#600](https://github.com/daisybio/drevalpy/pull/600) into v2.
+
+### `Added`
+
+- `curves.h5ad` has the harmonized AUC: the layers `AUC_harmonized` and `AUC_harmonized_error` integrate every curve of a drug over one range, from the median of its curves' `min_concentration` to the median of their `max_concentration`, recorded in the `var` columns `auc_harmonized_low` and `auc_harmonized_high` (µM). With `--replicate_fits`, `uns["replicate_fits"]` has the columns `AUC_harmonized` and `AUC_harmonized_error`, each series over its drug's range.
+
 ## v0.2.0 - [2026-12-12]
 
 ### `Changed`

@@ -9,7 +9,7 @@ COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /usr/local/bin/uv
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git procps \
     && rm -rf /var/lib/apt/lists/*
-ARG DREVALPY_REF=68a46d4dbcbda73db288fb6a3dd347ab208f8a45
+ARG DREVALPY_REF=3fd65b9ada79c7c4ea2e49dcb09037bf164a3a62
 RUN git clone --filter=blob:none https://github.com/daisybio/drevalpy.git /opt/drevalpy \
     && git -C /opt/drevalpy checkout --quiet "$DREVALPY_REF" \
     && UV_PROJECT_ENVIRONMENT=/opt/venv uv sync --project /opt/drevalpy --frozen --no-dev --no-editable --extra cpu \
